@@ -68,13 +68,6 @@ function UnitClass(unit)
 	if u and u.class then return u.class, u.class end
 	return "Demon Hunter", "DEMONHUNTER"
 end
--- W.units[unit].race: a unit's race as UnitRace's second value; the player is human (no racial watched)
-function UnitRace(unit)
-	local u = W.units and W.units[unit]
-	if u and u.race then return u.race, u.race, 0 end
-	if unit == "player" then return "Human", "Human", 1 end
-	return nil
-end
 function UnitGUID(unit)
 	local u = W.units and W.units[unit]
 	if unit == "player" then return "Player-0-ME" end
@@ -267,17 +260,9 @@ Enum = {
 	PvPMatchState = { Inactive = 0, Engaged = 3 },
 	LoadConfigResult = { Error = 0, NoChangesNecessary = 1, LoadInProgress = 2, Ready = 3 },
 }
--- W.trinket[unit]: a duration object for the unit's PvP trinket; a zero one otherwise
 C_PvP = {
 	IsWarModeDesired = function() return W.warMode end,
 	GetActiveMatchState = function() return W.matchState end,
-	GetArenaCrowdControlDuration = function(unit)
-		log("trinket:" .. unit)
-		return (W.trinket and W.trinket[unit]) or { zero = true, IsZero = function(self) return self.zero end }
-	end,
-	RequestCrowdControlSpell = function(unit) log("trinket-request:" .. unit) end,
-	-- W.trinketSpell[unit]: the spell of the unit's trinket (the medallion or a racial), once the server said
-	GetArenaCrowdControlInfo = function(unit) return W.trinketSpell and W.trinketSpell[unit] end,
 }
 C_ChallengeMode = {
 	IsChallengeModeActive = function() return W.challengeActive end,
@@ -410,7 +395,7 @@ function IsMounted() return W.mounted or false end
 -- Talents. W.traits[configID] = { nodes = { { entries = { { spell = id, desc = "..." or { [rank] = "..." } }, ... },
 -- taken = entryIndex or nil, rank = n, subTree = id or nil, subTreeActive = bool } } }; the tree's ID is the
 -- config's; node IDs are the indices, entry IDs (configID + 10) * 1000 + nodeIndex * 10 + entryIndex, unique
--- across configs as in the game. Config -1 is the inspected one.
+-- across configs as in the game.
 local function traitNode(configID, nodeID)
 	local cfg = W.traits and W.traits[configID]
 	return cfg and cfg.nodes[nodeID]
@@ -461,18 +446,8 @@ C_TooltipInfo.GetTraitEntry = function(entryID, rank)
 end
 -- W.descriptions[spellID]: a spell's text; "" until "loaded" (the test fills it in)
 C_Spell.GetSpellDescription = function(id) return W.descriptions and W.descriptions[id] or "" end
-C_Spell.RequestLoadSpellData = function(id) log("loadspell:" .. id) end
--- Inspect: the request is logged, the test answers with INSPECT_READY; W.inspectable[unit] = false refuses
-Constants = Constants or {}
-Constants.TraitConsts = { INSPECT_TRAIT_CONFIG_ID = -1 }
 function GetBuildInfo() return "12.1.0", "69933", "Sep 22 2026", 120100 end
-function CanInspect(unit) return not (W.inspectable and W.inspectable[unit] == false) end
-function NotifyInspect(unit) log("inspect:" .. unit) end
-function ClearInspectPlayer() log("inspect-clear") end
-C_SpecializationInfo.GetInspectSpecialization = function(unit) return W.units[unit] and W.units[unit].spec or 0 end
--- W.units[unit].pvp = { talentID, ... }; W.pvpTalents the player's; W.pvpTalentInfo[talentID] = { spellID = }
-C_SpecializationInfo.GetInspectSelectedPvpTalent = function(unit, i) return W.units[unit] and W.units[unit].pvp and W.units[unit].pvp[i] end
-C_SpecializationInfo.GetAllSelectedPvpTalentIDs = function() return W.pvpTalents or {} end
+-- W.pvpTalentInfo[talentID] = { name =, icon = }
 C_SpecializationInfo.GetPvpTalentInfo = function(id) return W.pvpTalentInfo and W.pvpTalentInfo[id] end
 -- The current spec's PvP talent slots: W.pvpSlots[i] = { selected = talentID, list = { talentID, ... }, locked = bool }.
 -- LearnPvpTalent puts a talent in a slot (out of the one it was in, as the game does); W.pvpRefused ignores it.
@@ -742,7 +717,6 @@ T.ADDONS = {
 	CombatKit_Loadout = "Modules/Loadout/",
 	CombatKit_Stats   = "Modules/Stats/",
 	CombatKit_Range   = "Modules/Range/",
-	CombatKit_PartyCD   = "Modules/PartyCD/",
 	CombatKit_Reminder = "Modules/Reminder/",
 	CombatKit_Misc    = "Modules/Misc/",
 	CombatKit_Options = "Modules/Options/",

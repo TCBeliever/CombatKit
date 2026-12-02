@@ -47,7 +47,7 @@ flush()
 local landing = CK.Landing.GetFrame()
 check(landing and landing:IsShown(), "a fresh install: the landing is up, once the loading screen is over")
 check(not loaded("CombatKit_Options"), "without loading the settings window")
-eq(#landing.defs, 5, "the five modules that are switched as a whole")
+eq(#landing.defs, 4, "the four modules that are switched as a whole")
 check(landing.rows[1].check:GetChecked() and not landing.rows[2].check:GetChecked(), "ticked as they would be on: Loadout yes, Stats no")
 -- Loadout's option under it: off, as on a fresh install
 local opt = landing.optionRows[1]
@@ -77,7 +77,7 @@ check(landing.intro:GetText() == CK.L["LANDING_NEW"], "as new, not as a welcome"
 CK.Landing.Later()
 check(not landing:IsShown() and CK.db.settings.asked.Range == nil, "Later: closed, and asked again next time")
 SlashCmdList.COMBATKIT("landing")
-check(landing:IsShown() and #landing.defs == 5, "/ck landing shows it for every module")
+check(landing:IsShown() and #landing.defs == 4, "/ck landing shows it for every module")
 landing.settings:Click(); flush()
 check(not landing:IsShown() and CK.Options and CK.Options.IsShown(), "Go to settings: the choices taken, the settings window open")
 CK.Options.GetFrame():Hide()

@@ -36,7 +36,6 @@ ns.MODULES = {
 	{ name = "Loadout", default = true, options = { "slotRestore" } },
 	{ name = "Stats",   default = false },
 	{ name = "Range",   default = false },
-	{ name = "PartyCD", default = false },
 	{ name = "Reminder", default = false },
 	{ name = "Misc",    features = { "RightClick", "CombatAlert", "SapIcon" }, featureClass = { SapIcon = "ROGUE" } },
 }

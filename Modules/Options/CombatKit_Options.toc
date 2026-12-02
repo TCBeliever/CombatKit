@@ -15,6 +15,5 @@ Window.lua
 Pages\Loadout.lua
 Pages\Stats.lua
 Pages\Range.lua
-Pages\PartyCD.lua
 Pages\Reminder.lua
 Pages\Misc.lua

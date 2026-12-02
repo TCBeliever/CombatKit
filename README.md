@@ -5,7 +5,6 @@ A modular combat addon for World of Warcraft (Retail) with a small resource foot
 - **Loadout** (on by default): spec, talents, PvP talents and gear switched automatically by scenario: open world, delves, dungeons / M+, raids, arena, battlegrounds.
 - **Stats**: live stats on a compact HUD.
 - **Range**: distance to your target, focus and mouseover.
-- **Party CD** (beta): your arena teammates' defensives, burst cooldowns and crowd control as icons by their frames.
 - **Reminder**: reminders of what is missing: flask, food, augment rune, weapon oil, healthstone, your class's buffs, and a feast or cauldron the group puts down.
 - **Extras**: a text on entering and leaving combat; right click disabled in combat; for rogues, the Sap icon on enemy players you can Sap in arenas and battlegrounds.
 
@@ -19,7 +18,7 @@ From CurseForge, or take the zip of the latest [release](../../releases) and unp
 
 ## Getting around
 
-`/ck` opens the settings; so do the addon compartment at the minimap, the game's Options > AddOns list, and a right click on the HUD. The modules (Loadout, Stats, Range, Party CD, Reminder, Extras) are listed down the left, **Settings** at the bottom; a module with several pages has them as tabs across the top of its page. The entry of a module that is off is dimmed and offers to switch it on. **Settings** has three pages: Modules, General (language, theme, window scale) and HUD.
+`/ck` opens the settings; so do the addon compartment at the minimap, the game's Options > AddOns list, and a right click on the HUD. The modules (Loadout, Stats, Range, Reminder, Extras) are listed down the left, **Settings** at the bottom; a module with several pages has them as tabs across the top of its page. The entry of a module that is off is dimmed and offers to switch it on. **Settings** has three pages: Modules, General (language, theme, window scale) and HUD.
 
 Switching on works at once. Switching off stops the module at once; the memory of what was already loaded comes back with the next reload, because the game cannot unload code. The small features under Extras share one addon, which is only loaded while at least one of them is on. The settings window itself is loaded the first time you open it.
 
@@ -70,12 +69,6 @@ Since patch 12.0.5 the game hides your own stat values from addons in combat ("s
 
 A colour-coded number near your target and focus, and one that follows the cursor for your mouseover. Hostile units and friendly ones out of combat are measured with a ladder of items of known range; friendly units in combat with your own short-range spells. Font, update rate, which units, "hide at 5 yards or closer", and drag-to-place are on its page.
 
-## Party CD
-
-In an arena, a row of icons per teammate (and one for yourself): their defensive cooldowns, the externals they put on each other, their burst cooldowns, the crowd control they land on the opponents, and their racial ability (Stoneform, War Stomp and the like, read from their race, at the end of the row). An icon is bright when the ability is ready, wears an animated border while its aura is up, one of the game's own (marching ants by default; *Highlight* on the display page offers thin ants or a band that runs round the edge), coloured by what the ability is for (green for a defensive, yellow for an immunity or a big external, red for a burst, violet for a crowd control on an opponent, blue for the rest), darkens with a cooldown swipe once used, and shows "?" when the module cannot know (a teammate who arrived mid round, a reload). Externals and crowd control are credited to the teammate who could have cast them, never to a teammate when you cast it yourself (a trap or a totem that goes off later included), nor to one who was stunned, feared or disoriented at the time; when two could have, both show the estimate with a small "?". The PvP trinket leads each row, from the game's own arena cooldown data. Each teammate is inspected on arrival and at every round start: what their selected talents, PvP talents and specialization passives do to a watched ability's cooldown or charges is looked up in a table generated from the game's data files, and an ability they could have taken but did not, or that their specialization does not have, leaves the row; until then a small dot marks the cooldown as the class's base. A new round resets everything. Settings > Party CD > Spells lists every class's abilities by what they are for (defensive, offensive cooldowns, crowd control, other), in the order they sit in a row, and under *Racial* the races'; a category's box switches all of it, each ability has its own. Abilities with a cooldown of a minute or more are ticked by default, except a few left for you to tick (the racial bursts, Mass Polymorph, Invoke Xuen, Tree of Life, Summon Doomguard).
-
-How it knows: other players' auras are secret to addons in an arena. The game is asked to draw each watched buff (or, on an opponent, debuff) into an aura container slot of the module's own, and a Cooldown frame of the module's own, fed that slot's duration, shows and hides with the buff; that is the one bit the module reads, one frame behind the game, and nothing else. The design is new and was measured in game before it was written; the idea of detecting a secret aura through what the game draws of it came from AsIntendedCDs.
-
 ## Reminder
 
 A row of icons, out of combat, in the scenarios you pick: one for each thing missing, its name above it, the time left inside when it is running out (under five minutes by default), and for a group buff in a raid or Mythic+ how many near you lack it; anywhere else it is enough that you have it.
@@ -105,7 +98,7 @@ Flat panels drawn by the addon itself, no Blizzard frame skin. Two themes, *Tide
 
 ## Development
 
-`tests/run_tests.py` (Python with `lupa`) compiles every file, checks that no module can be loaded by the core's `.toc`, checks locale coverage and the release metadata, and runs the behaviour tests against WoW API stubs in both languages. `deploy.bat` copies the core and every folder under `Modules/` into the AddOns folder; the packager does the same through `.pkgmeta`. A `v*` tag releases: see `.github/workflows/release.yml`. `tools/talentdata.py` regenerates `Modules/PartyCD/TalentData.lua` (base cooldowns, charges and the talents that change them) from the game's data files through wago.tools; run it after a patch and look over what it prints. It reads the tables from `../wago-cache`, at the build `../wago-cache/CURRENT` names, through AuraLab's `tools/wago.py` (so the tools need AuraLab next to this repository); AuraLab's `tools/wago_sync.py` is the only thing that downloads: it fetches a new build, moves `CURRENT`, and says which generated files are behind.
+`tests/run_tests.py` (Python with `lupa`) compiles every file, checks that no module can be loaded by the core's `.toc`, checks locale coverage and the release metadata, and runs the behaviour tests against WoW API stubs in both languages. `deploy.bat` copies the core and every folder under `Modules/` into the AddOns folder; the packager does the same through `.pkgmeta`. A `v*` tag releases: see `.github/workflows/release.yml`.
 
 ## License
 

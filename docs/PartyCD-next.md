@@ -1,5 +1,7 @@
 # Party CD：下一輪工作
 
+> 2026-12-02：模組已在 1.5.6 收掉。12.1.7 起插件拿不到光環格子的 Duration（AuraLab `docs/findings.md` 第 16 節），偵測不到任何東西。程式、測試、工具都在 git 裡，最後一個含模組的 commit 是 `a845886`。
+
 > 1.1.0 之後的工作說明，給實作的 session 用。只含我們自己的設計、遊戲事實與 Blizzard API／材質事實；不參照、不打開其他競技場冷卻插件的程式碼。
 > 規則照舊：不打開 `AsIntendedCDs`、`KiraUI-Plugin*`、`../PartyCD-compare-archive`；技能清單只從 DB2 來（`tools/candidates.py`）。
 
