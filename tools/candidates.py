@@ -40,7 +40,7 @@ import os, re, sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from talentdata import DATE_MARK, DB2, ROOT, SPELLS, LiveTalents, current_build, num, write_dated   # noqa: E402
+from talentdata import DATE_MARK, DB2, ROOT, SPELLS, LiveTalents, current_build, num, require_all_read, write_dated   # noqa: E402
 from auradata import APPLY_AURA, TRIGGERS, Data, read           # noqa: E402
 
 DECISIONS = os.path.join(ROOT, "tools", "candidates_decisions.tsv")
@@ -434,8 +434,9 @@ CONSTRUCTORS = {"Caster": "caster", "Ally": "ally", "OtherAlly": "otherAlly", "A
 
 def listed():
     """[(class, spellID, seen, casts, auras, comment)] per entry of Spells.lua"""
-    out, token = [], None
-    for line in open(SPELLS, encoding="utf-8"):
+    out, token, read = [], None, set()
+    text = open(SPELLS, encoding="utf-8").read()
+    for number, line in enumerate(text.split("\n"), 1):
         m = re.match(r"\t([A-Z]+) = \{", line)
         if m:
             token = m.group(1)
@@ -446,6 +447,7 @@ def listed():
         # a racial entry closes its race's braces too: ") },  -- name"
         m = re.search(r"\b(%s)\((\d+),(.*?)\)(?:\s*\})?,?\s*--\s*(.*)" % "|".join(CONSTRUCTORS), line)
         if m and token:
+            read.add(number)
             extra = m.group(3)
             casts = re.search(r"casts\s*=\s*\{([\d,\s]+)\}", extra)
             many = re.search(r"auras\s*=\s*\{([\d,\s]+)\}", extra)
@@ -454,6 +456,7 @@ def listed():
             auras = [int(x) for x in many.group(1).split(",")] if many else [int(one.group(1))] if one else [sid]
             out.append((token, sid, CONSTRUCTORS[m.group(1)],
                         [int(x) for x in casts.group(1).split(",")] if casts else [], auras, m.group(4).strip()))
+    require_all_read(text, read)
     return out
 
 def decisions():

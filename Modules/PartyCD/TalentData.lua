@@ -136,6 +136,7 @@ ns.TalentData = {
 		[88625] = { cd = 60, charges = 1 },  -- Holy Word: Chastise
 		[31224] = { cd = 120, charges = 1 },  -- Cloak of Shadows
 		[5277] = { cd = 120, charges = 1 },  -- Evasion
+		[212182] = { cd = 180, charges = 1 },  -- Smoke Bomb
 		[13750] = { cd = 180, charges = 1 },  -- Adrenaline Rush
 		[121471] = { cd = 90, charges = 1 },  -- Shadow Blades
 		[360194] = { cd = 120, charges = 1 },  -- Deathmark
@@ -189,6 +190,7 @@ ns.TalentData = {
 		[385952] = { cd = 45, charges = 1 },  -- Shield Charge
 		[20594] = { cd = 120, charges = 1 },  -- Stoneform
 		[265221] = { cd = 120, charges = 1 },  -- Fireblood
+		[58984] = { cd = 120, charges = 1 },  -- Shadowmeld
 		[33697] = { cd = 120, charges = 1 },  -- Blood Fury
 		[26297] = { cd = 180, charges = 1 },  -- Berserking
 		[274738] = { cd = 120, charges = 1 },  -- Ancestral Call
@@ -212,6 +214,7 @@ ns.TalentData = {
 		[233759] = true,  -- Grapple Weapon
 		[228049] = true,  -- Guardian of the Forgotten Queen
 		[210256] = true,  -- Blessing of Sanctuary
+		[212182] = true,  -- Smoke Bomb
 		[207777] = true,  -- Dismantle
 		[409293] = true,  -- Burrow
 		[305483] = true,  -- Lightning Lasso
@@ -228,6 +231,9 @@ ns.TalentData = {
 		[137010] = {  -- Guardian Druid (spec passive)
 			[22812] = { sec = -15 },  -- Barkskin
 			[61336] = { charges = 1 },  -- Survival Instincts
+		},
+		[137035] = {  -- Subtlety Rogue (spec passive)
+			[212182] = { sec = -60 },  -- Smoke Bomb
 		},
 		[192088] = {  -- Graceful Spirit (talent)
 			[79206] = { sec = -30 },  -- Spiritwalker's Grace
@@ -650,6 +656,7 @@ ns.TalentData = {
 	spec = {
 		[70] = { 1258011 },
 		[104] = { 137010 },
+		[261] = { 137035 },
 		[269] = { 1258122 },
 		[270] = { 1258138 },
 	},

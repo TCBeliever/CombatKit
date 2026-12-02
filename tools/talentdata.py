@@ -62,19 +62,35 @@ UNDER_CONTROL = 0x8 | 0x20000 | 0x40000   # SpellMisc.Attributes_5: usable while
 
 # the constructors of Spells.lua; every one takes the spell ID and the cooldown first
 CONSTRUCTORS = "Caster|Ally|OtherAlly|Allies|Enemy|Enemies|EnemyLater"
+# where an entry starts: a constructor called with a spell ID. Nothing else in Spells.lua matches:
+# the constructors' own definitions take `id`, not digits, and no comment names one with an ID
+# (2026-12-02: 186 matches, all entries), so every match is an entry the readers must have read.
+ENTRY_START = r"\b(?:%s)\((\d+)," % CONSTRUCTORS
+
+def require_all_read(text, read_lines):
+    """stop, before anything is written, on an entry of Spells.lua whose line was not read (the
+    readers' pattern needs the trailing "-- name"; without it the entry used to drop out silently)"""
+    missed = [(m.group(1), text.count("\n", 0, m.start()) + 1) for m in re.finditer(ENTRY_START, text)]
+    missed = [(sid, line) for sid, line in missed if line not in read_lines]
+    for sid, line in missed:
+        print("Spells.lua line %d: entry %s not read (no trailing \"-- name\"?)" % (line, sid), file=sys.stderr)
+    if missed:
+        sys.exit(1)
 
 def watched_defs():
     """(spellID, hand cooldown, hand charges, hand specs or None, comment) per entry of Spells.lua,
     the racial abilities (ns.RACIALS) included"""
     text = open(SPELLS, encoding="utf-8").read()
-    out = []
+    out, read = [], set()
     # a class's entry ends "),  -- name"; a racial one, inside its race's braces, ") },  -- name"
     for m in re.finditer(r"\b(?:%s)\((\d+),\s*(\d+)(.*?)\)(?:\s*\})?,?\s*--\s*(.*)" % CONSTRUCTORS, text):
+        read.add(text.count("\n", 0, m.start()) + 1)
         extra = m.group(3)
         charges = re.search(r"charges\s*=\s*(\d+)", extra)
         specs = re.search(r"specs\s*=\s*set\(([\d,\s]+)\)", extra)
         out.append((int(m.group(1)), int(m.group(2)), int(charges.group(1)) if charges else 1,
                     {int(s) for s in specs.group(1).split(",")} if specs else None, m.group(4).strip()))
+    require_all_read(text, read)
     return out
 
 # ---------------------------------------------------------------------------

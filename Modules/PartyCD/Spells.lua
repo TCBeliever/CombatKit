@@ -301,7 +301,7 @@ ns.SPELLS = {
 		-- (AuraLab findings, section 12; 0 sightings in 14 matches, 2026-11-14). So it is seen on
 		-- the opponents standing in it, for the cloud's 5 s, and only while no opponent may be a
 		-- rogue: an enemy rogue's own cloud puts the same aura on its team.
-		Enemies(212182, 180, 5, "defense", { aura = 212183, notAgainst = "ROGUE" }),
+		Enemies(212182, 180, 5, "defense", { aura = 212183, notAgainst = "ROGUE" }),  -- Smoke Bomb (PvP talent)
 		Caster(13750, 180, "burst", { specs = set(260) }),  -- Adrenaline Rush
 		Caster(121471, 90, "burst", { specs = set(261) }),  -- Shadow Blades
 		Enemy(360194, 120, "burst", { specs = set(259) }),  -- Deathmark: the mark on the opponent
@@ -377,7 +377,7 @@ ns.RACIALS = {
 	-- Shadowmeld: stealth that lasts until it breaks, an aura without a duration, so the slot's
 	-- duration never starts the probe. 0 sightings in 45 matches (2026-11-14); the user agreed it
 	-- never lights up.
-	{ race = "NightElf", raceID = 4, Caster(58984, 120, "other", { undetectable = true }) },
+	{ race = "NightElf", raceID = 4, Caster(58984, 120, "other", { undetectable = true }) },  -- Shadowmeld
 	{ race = "Orc", raceID = 2, Caster(33697, 120, "burst", { casts = { 20572, 33702 }, auras = { 33697, 20572, 33702 }, defaultOff = true }) },  -- Blood Fury, in each class's version
 	{ race = "Troll", raceID = 8, Caster(26297, 180, "burst", { defaultOff = true }) },  -- Berserking
 	{ race = "MagharOrc", raceID = 36, Caster(274738, 120, "burst", { auras = { 274738, 274739, 274740, 274741, 274742 }, defaultOff = true }) },  -- Ancestral Call: its own aura, and one of four buffs

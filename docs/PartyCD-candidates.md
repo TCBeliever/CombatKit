@@ -337,7 +337,7 @@ or under one as a cast or an aura.
 | 408 | Kidney Shot | 30s | all | 408 enemy (stun) | enemy | yes | in | control: stun, 30 s |
 | 385627 | Kingsbane | 60s | Assassination | 385627 enemy (damage over time)<br>385627 caster (damage over time) | enemy | yes | in | burst: Assassination's damage mark on the opponent, 60 s |
 | 121471 | Shadow Blades | 90s | Subtlety | 121471 caster | caster | yes | in | burst: Subtlety's main damage cooldown, 90 s |
-| 212182 | Smoke Bomb | 180s | all | 88611 ally by name of 212182 (damage taken -10%)<br>139341 enemies by name of 212182<br>139341 caster by name of 212182<br>212183 ally by name of 212182 | ally |  | in | defense: the team inside cannot be targeted from outside and takes less damage (PvP talent), 180 s (proposed) |
+| 212182 | Smoke Bomb | 180s | all | 88611 ally by name of 212182 (damage taken -10%)<br>139341 enemies by name of 212182<br>139341 caster by name of 212182<br>212183 ally by name of 212182 | ally | yes, as enemies | in | defense: the team inside cannot be targeted from outside and takes less damage (PvP talent), 180 s (proposed) |
 | 1856 | Vanish | 120s | all | 11327 caster by name of 1856 (stealth, speed)<br>115193 caster by name of 1856 (stealth, speed)<br>149255 caster by name of 1856 (stun)<br>248776 caster by name of 1856 (stealth)<br>and 2 more by name | ally | yes, as caster | in | other: drops every target into stealth, 120 s (proposed) |
 | 315341 | Between the Eyes | 45s | Outlaw | 315341 caster | caster |  | out | rotational damage, 45 s |
 | 13877 | Blade Flurry | 30s | Outlaw | 13877 caster | caster |  | out | rotational cleave, 30 s |
@@ -471,7 +471,7 @@ or under one as a cast or an aura.
 | 255654 | Bull Rush | 120s | HighmountainTauren | 255654 caster | caster | yes, as enemy | in | control: a charge whose stun (255723) lands on the opponent, watched there, 120 s |
 | 287712 | Haymaker | 150s | KulTiran | 287712 enemy (stun) | enemy | yes | in | control: stun, 150 s |
 | 107079 | Quaking Palm | 120s | Pandaren | 107079 enemy (stun) | enemy | yes | in | control: incapacitate, 120 s |
-| 58984 | Shadowmeld | 120s | NightElf | 58984 caster (stealth) | caster |  | in | other: stealth that drops the night elf out of sight and targeting, 120 s (no damage taken off: not defense) |
+| 58984 | Shadowmeld | 120s | NightElf | 58984 caster (stealth) | caster | yes | in | other: stealth that drops the night elf out of sight and targeting, 120 s (no damage taken off: not defense) |
 | 20549 | War Stomp | 90s | Tauren | 20549 enemies (stun) | enemy | yes | in | control: stun around the tauren, 90 s |
 | 260364 | Arcane Pulse | 180s | Nightborne | 260369 enemies <- 260364 (slow +80%) | enemy |  | out | area damage and a slow (not control by the design), 180 s |
 | 436344 | Azerite Surge | 120s | EarthenDwarf | 436344 caster | caster |  | out | empowered damage or a small heal around the Earthen, no aura worth a row |
@@ -519,8 +519,7 @@ filter's blind spots are named so they can be checked.
 
 ## (b) Candidates marked `in` that Spells.lua lacks (proposed additions)
 
-- 212182 Smoke Bomb (ROGUE, 180s, ally): defense: the team inside cannot be targeted from outside and takes less damage (PvP talent), 180 s (proposed)
-- 58984 Shadowmeld (RACIAL, 120s, caster): other: stealth that drops the night elf out of sight and targeting, 120 s (no damage taken off: not defense)
+- none
 
 ## (c) Spells.lua entries marked `out` (proposed removals)
 
